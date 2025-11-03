@@ -42,12 +42,6 @@ function playSlot() {
     resultDiv.classList.add('hidden');
     backBtn.classList.add('hidden');
     
-    // Animar los reels
-    const reels = ['reel1', 'reel2', 'reel3'];
-    reels.forEach(reelId => {
-        document.getElementById(reelId).classList.add('spinning');
-    });
-    
     // Incrementar contador
     playCounter++;
     
@@ -61,21 +55,44 @@ function playSlot() {
             symbols[Math.floor(Math.random() * symbols.length)]
           ];
     
-    // Detener animación después de un tiempo
-    setTimeout(() => {
-        reels.forEach((reelId, index) => {
-            const reel = document.getElementById(reelId);
-            reel.classList.remove('spinning');
-            reel.querySelector('.symbol').textContent = results[index];
-        });
+    // Animar cada reel individualmente
+    const reels = ['reel1', 'reel2', 'reel3'];
+    let completedReels = 0;
+    
+    reels.forEach((reelId, index) => {
+        const reel = document.getElementById(reelId);
+        const symbolElement = reel.querySelector('.symbol');
         
-        // Verificar resultado
-        checkResult(results);
+        // Detener este reel específico después de un tiempo
+        // Primer reel: 3s, segundo: 4s, tercero: 5s
+        const spinDuration = 3000 + (index * 1000);
         
-        // Re-habilitar botón
-        playBtn.disabled = false;
-        backBtn.classList.remove('hidden');
-    }, 2000); // 2 segundos de animación
+        // Iniciar animación
+        setTimeout(() => {
+            reel.classList.add('spinning');
+            
+            const randomInterval = setInterval(() => {
+                const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
+                symbolElement.textContent = randomSymbol;
+            }, 100); // Cambiar cada 100ms para efecto rápido
+            
+            setTimeout(() => {
+                clearInterval(randomInterval);
+                reel.classList.remove('spinning');
+                symbolElement.textContent = results[index];
+                
+                completedReels++;
+                
+                // Cuando todos los reels se detengan, verificar resultado
+                if (completedReels === 3) {
+                    checkResult(results);
+                    playBtn.disabled = false;
+                    backBtn.classList.remove('hidden');
+                }
+            }, spinDuration);
+            
+        }, index * 100); // Iniciar cada reel con un pequeño delay
+    });
 }
 
 // Verificar si ganó
