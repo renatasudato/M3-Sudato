@@ -1,5 +1,5 @@
 // Emojis disponibles
-const symbols = ['❤️', '🇦🇷', '🦋', '🌸'];
+const symbols = ['❤️', '⭐', '🦋', '🌸'];
 
 // Contador de jugadas para controlar que gane 1 de cada 3
 let playCounter = 0;
