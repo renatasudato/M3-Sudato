@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tikya Charm Slot Machine</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Pantalla 1: Bienvenida -->
+    <div id="welcome-screen" class="screen active">
+        <div class="container">
+            <h1>🎰 Tikya Charm Slot Machine 🎰</h1>
+            <div class="rules-box">
+                <h2>¡Bienvenidxs!</h2>
+                <div class="rules-content">
+                    <p>Para comenzar a jugar debes apretar el botón "Iniciar juego".</p>
+                    <p>Si te salen 3 emojis iguales ¡ganaste!</p>
+                    <p>Si salen 3 aleatorios perdiste, igualmente podés jugar de nuevo.</p>
+                </div>
+                <button class="btn-primary" onclick="startGame()">Iniciar juego</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla 2: Juego -->
+    <div id="game-screen" class="screen">
+        <div class="container">
+            <h1>🎰 Tikya Charm Slot Machine 🎰</h1>
+            
+            <!-- Máquina tragamonedas -->
+            <div class="slot-machine">
+                <div class="slot-window">
+                    <div class="reel" id="reel1">
+                        <div class="symbol">❤️</div>
+                    </div>
+                    <div class="reel" id="reel2">
+                        <div class="symbol">❤️</div>
+                    </div>
+                    <div class="reel" id="reel3">
+                        <div class="symbol">❤️</div>
+                    </div>
+                </div>
+                
+                <div class="slot-machine-frame"></div>
+            </div>
+
+            <button class="btn-play" id="play-btn" onclick="playSlot()">
+                A jugar!
+            </button>
+
+            <!-- Resultado -->
+            <div id="result" class="result hidden"></div>
+
+            <button class="btn-secondary hidden" id="back-btn" onclick="backToWelcome()">
+                Volver al inicio
+            </button>
+
+            <!-- Contenedor para el confeti -->
+            <canvas id="confetti-canvas"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
